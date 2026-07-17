@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Innovation Hub - Disaster Management Showcase</title>
+  <meta name="description" content="Innovation Hub: Technology That Never Sleeps. Showcase of AI, IoT, and drones for disaster management." />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- 1. LOADING SCREEN -->
+  <div id="loading-screen">
+    <div class="loader-logo">INNOVATION HUB</div>
+    <div class="loader-ring"></div>
+    <div class="loader-tagline">Initializing Core Systems...</div>
+  </div>
+
+  <!-- 2. AUTH SCREEN -->
+  <div id="auth-screen" style="display:none;">
+    <div class="auth-container glass">
+      <div style="text-align:center; margin-bottom:1rem;">
+        <h2 style="font-family:'Orbitron',sans-serif; color:var(--accent-cyan); margin-bottom:0.5rem;">SECURE ACCESS</h2>
+        <p style="color:var(--text-secondary); font-size:0.9rem;">Authenticate to enter the Hub</p>
+      </div>
+      <div class="auth-tabs">
+        <div class="auth-tab active" data-target="signin-form">Sign In</div>
+        <div class="auth-tab" data-target="signup-form">Sign Up</div>
+      </div>
+      
+      <form id="signin-form" class="auth-form active">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" required placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" required placeholder="••••••••">
+        </div>
+        <div class="auth-options">
+          <label style="display:flex; align-items:center; gap:5px;">
+            <input type="checkbox"> Remember Me
+          </label>
+          <a href="#" id="forgot-password-link">Forgot Password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top:1rem;">Authenticate</button>
+        <div id="signin-error" style="display:none;color:#ef4444;font-size:0.82rem;margin-top:0.6rem;text-align:center;"></div>
+      </form>
+
+      <form id="signup-form" class="auth-form">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" required placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" required placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" required placeholder="••••••••" minlength="6">
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top:1rem;">Create Account</button>
+        <div id="signup-error" style="display:none;color:#ef4444;font-size:0.82rem;margin-top:0.6rem;text-align:center;"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. NAVIGATION BAR -->
+  <nav id="navbar">
+    <a href="#home" class="nav-logo">INNOVATION HUB</a>
+    <div class="mobile-toggle">
+      <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#solutions">Solutions</a></li>
+      <li><a href="#technology">Tech</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#map-section">Live Map</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#feedback" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size:0.9rem;">Feedback</a>
+      <a href="#solutions" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size:0.9rem;">Get Started</a>
+      <button id="logout-btn" class="btn glass">Logout</button>
+    </div>
+  </nav>
+
+  <!-- 4. HERO SECTION -->
+  <section id="home">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-content">
+      <div class="hero-text hidden-scroll">
+        <div class="hero-badge">INNOVATION FOR SUSTAINABLE FUTURE</div>
+        <h1>Technology That Never Sleeps,<br>So You Can</h1>
+        <h2>Creating Smarter Solutions for a Safer Tomorrow</h2>
+        <p>Revolutionizing disaster management through Artificial Intelligence, IoT sensor networks, autonomous drones, and cloud computing. We predict, protect, and coordinate.</p>
+        <div style="margin-bottom:2rem; font-size:1.1rem;">
+          <span style="color:var(--text-secondary)">Experience: </span>
+          <span class="typing-effect"></span>
+        </div>
+        <div class="hero-buttons">
+          <a href="#solutions" class="btn btn-primary">Explore Solutions</a>
+          <a href="https://www.youtube.com/watch?v=Zo62S0ulqhA" target="_blank" class="btn btn-outline">Watch Demo</a>
+        </div>
+      </div>
+      <div class="hero-visual hidden-scroll">
+        <div class="dashboard-mockup glass">
+          <div class="mockup-header">
+            <span style="font-family:'Orbitron'; color:var(--accent-cyan)">GLOBAL COMMAND</span>
+            <span style="display:flex;gap:5px;">
+              <span style="width:10px;height:10px;background:var(--emergency);border-radius:50%;box-shadow:var(--glow-emergency)"></span>
+              <span style="width:10px;height:10px;background:var(--success);border-radius:50%;"></span>
+            </span>
+          </div>
+          <div class="mockup-chart" style="padding:1rem;">
+            <div style="height:100%; border-left:1px solid rgba(255,255,255,0.2); border-bottom:1px solid rgba(255,255,255,0.2); position:relative;">
+              <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <polyline points="0,90 20,70 40,80 60,30 80,40 100,10" fill="none" stroke="var(--accent-cyan)" stroke-width="2"/>
+                <polyline points="0,90 20,70 40,80 60,30 80,40 100,10 100,100 0,100" fill="rgba(0,217,255,0.2)" stroke="none"/>
+              </svg>
+            </div>
+          </div>
+          <div class="mockup-radar">
+            <div class="radar-sweep"></div>
+            <div style="position:absolute; width:4px; height:4px; background:#fff; border-radius:50%; top:30%; left:60%; box-shadow:0 0 10px #fff;"></div>
+            <div style="position:absolute; width:4px; height:4px; background:var(--emergency); border-radius:50%; top:70%; left:40%; box-shadow:var(--glow-emergency);"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+  </section>
+
+  <!-- 5. ABOUT SECTION -->
+  <section id="about">
+    <h2 class="section-title hidden-scroll">About Innovation Hub</h2>
+    <div class="about-grid">
+      <div class="about-card glass hidden-scroll">
+        <div class="icon">👁️</div>
+        <h3>Our Vision</h3>
+        <p>A world where technology eliminates the loss of human life during natural and man-made disasters.</p>
+      </div>
+      <div class="about-card glass hidden-scroll" style="transition-delay:0.1s">
+        <div class="icon">🚀</div>
+        <h3>Our Mission</h3>
+        <p>To develop, deploy, and scale intelligent AI and IoT systems that predict crises and accelerate response times globally.</p>
+      </div>
+      <div class="about-card glass hidden-scroll" style="transition-delay:0.2s">
+        <div class="icon">🎯</div>
+        <h3>Objectives</h3>
+        <p>Deliver 72-hour early warnings, enable autonomous rescue mapping, and maintain unbreakable emergency communications.</p>
+      </div>
+    </div>
+    
+    <div class="timeline-container hidden-scroll">
+      <div class="timeline-line"></div>
+      <div class="timeline-progress"></div>
+      <div class="timeline-items">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2019</div>
+          <div class="timeline-desc">Project Inception & Concept</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2021</div>
+          <div class="timeline-desc">First AI Flood Model Deployed</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2023</div>
+          <div class="timeline-desc">Drone Rescue Swarm Beta</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2025</div>
+          <div class="timeline-desc">Global Command Network Live</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PROBLEM SECTION -->
+  <section id="problem">
+    <h2 class="section-title hidden-scroll">The Growing Challenge</h2>
+    <p style="text-align:center; max-width:700px; margin:0 auto 3rem; color:var(--text-secondary);" class="hidden-scroll">Climate change and urbanization have amplified the frequency and severity of natural disasters. Traditional response methods are no longer sufficient.</p>
+    
+    <div class="disaster-grid">
+      <div class="disaster-card glass hidden-scroll" data-type="flood">
+        <div class="disaster-icon">🌊</div>
+        <div><h4 style="font-family:'Orbitron'">Floods</h4><p style="font-size:0.8rem;color:var(--text-secondary)">Leading cause of property damage globally.</p></div>
+      </div>
+      <div class="disaster-card glass hidden-scroll" data-type="quake" style="transition-delay:0.1s">
+        <div class="disaster-icon">💥</div>
+        <div><h4 style="font-family:'Orbitron'">Earthquakes</h4><p style="font-size:0.8rem;color:var(--text-secondary)">Unpredictable strikes causing massive casualties.</p></div>
+      </div>
+      <div class="disaster-card glass hidden-scroll" data-type="fire" style="transition-delay:0.2s">
+        <div class="disaster-icon">🔥</div>
+        <div><h4 style="font-family:'Orbitron'">Wildfires</h4><p style="font-size:0.8rem;color:var(--text-secondary)">Spreading faster due to rising global temperatures.</p></div>
+      </div>
+      <div class="disaster-card glass hidden-scroll" data-type="cyclone" style="transition-delay:0.3s">
+        <div class="disaster-icon">🌀</div>
+        <div><h4 style="font-family:'Orbitron'">Cyclones</h4><p style="font-size:0.8rem;color:var(--text-secondary)">Devastating coastal communities annually.</p></div>
+      </div>
+      <div class="disaster-card glass hidden-scroll" data-type="heat" style="transition-delay:0.4s">
+        <div class="disaster-icon">☀️</div>
+        <div><h4 style="font-family:'Orbitron'">Heatwaves</h4><p style="font-size:0.8rem;color:var(--text-secondary)">The silent killer affecting vulnerable populations.</p></div>
+      </div>
+      <div class="disaster-card glass hidden-scroll" data-type="landslide" style="transition-delay:0.5s">
+        <div class="disaster-icon">⛰️</div>
+        <div><h4 style="font-family:'Orbitron'">Landslides</h4><p style="font-size:0.8rem;color:var(--text-secondary)">Wiping out infrastructure without warning.</p></div>
+      </div>
+    </div>
+
+    <div class="stats-row hidden-scroll">
+      <div class="stat-item">
+        <div class="stat-number"><span class="counter-val" data-target="200" data-suffix="M+">0</span></div>
+        <div class="stat-label">People Affected Annually</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number"><span class="counter-val" data-target="520" data-prefix="$" data-suffix="B">0</span></div>
+        <div class="stat-label">Economic Losses</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number"><span class="counter-val" data-target="40" data-suffix="%">0</span></div>
+        <div class="stat-label">Increase in Climate Disasters</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number"><span class="counter-val" data-target="3.5" data-suffix="hrs">0</span></div>
+        <div class="stat-label">Avg. Response Delay</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SOLUTIONS SECTION -->
+  <section id="solutions">
+    <h2 class="section-title hidden-scroll">Our Innovations</h2>
+    <div class="solutions-grid">
+      <!-- Generated via JS -->
+    </div>
+  </section>
+
+  <!-- 8. TECHNOLOGY SECTION -->
+  <section id="technology">
+    <h2 class="section-title hidden-scroll">Technology Behind Innovation</h2>
+    <div class="tech-grid hidden-scroll">
+      <!-- 1 -->
+      <div class="tech-card-wrapper">
+        <div class="tech-card">
+          <div class="tech-front">
+            <div class="tech-icon">🧠</div>
+            <h3 class="tech-title">Artificial Intelligence</h3>
+            <p style="color:var(--accent-cyan); font-size:0.8rem">Predictive Modeling</p>
+          </div>
+          <div class="tech-back">
+            <h4 style="font-family:'Orbitron'; margin-bottom:1rem">AI Engine</h4>
+            <p>Processes millions of data points to forecast disaster paths and optimize rescue resource allocation.</p>
+            <div class="tech-example">Ex: RescueNet AI</div>
+          </div>
+        </div>
+      </div>
+      <!-- 2 -->
+      <div class="tech-card-wrapper">
+        <div class="tech-card">
+          <div class="tech-front">
+            <div class="tech-icon">🕸️</div>
+            <h3 class="tech-title">Internet of Things</h3>
+            <p style="color:var(--accent-cyan); font-size:0.8rem">Sensor Networks</p>
+          </div>
+          <div class="tech-back">
+            <h4 style="font-family:'Orbitron'; margin-bottom:1rem">IoT Grid</h4>
+            <p>Thousands of connected sensors stream live water levels, seismic activity, and temperature data to the cloud.</p>
+            <div class="tech-example">Ex: Smart Flood Sensors</div>
+          </div>
+        </div>
+      </div>
+      <!-- 3 -->
+      <div class="tech-card-wrapper">
+        <div class="tech-card">
+          <div class="tech-front">
+            <div class="tech-icon">☁️</div>
+            <h3 class="tech-title">Cloud Computing</h3>
+            <p style="color:var(--accent-cyan); font-size:0.8rem">Scalable Infrastructure</p>
+          </div>
+          <div class="tech-back">
+            <h4 style="font-family:'Orbitron'; margin-bottom:1rem">Cloud Core</h4>
+            <p>Ensures the command dashboard remains online with 99.999% uptime, even during regional infrastructure failures.</p>
+            <div class="tech-example">Ex: AWS/Azure Backend</div>
+          </div>
+        </div>
+      </div>
+      <!-- 4 -->
+      <div class="tech-card-wrapper">
+        <div class="tech-card">
+          <div class="tech-front">
+            <div class="tech-icon">🛰️</div>
+            <h3 class="tech-title">GPS & Satellite</h3>
+            <p style="color:var(--accent-cyan); font-size:0.8rem">Global Monitoring</p>
+          </div>
+          <div class="tech-back">
+            <h4 style="font-family:'Orbitron'; margin-bottom:1rem">Space Eye</h4>
+            <p>Provides macro-level imagery for tracking hurricanes and guiding ground teams where maps are destroyed.</p>
+            <div class="tech-example">Ex: SAR Satellite Imaging</div>
+          </div>
+        </div>
+      </div>
+      <!-- 5 -->
+      <div class="tech-card-wrapper">
+        <div class="tech-card">
+          <div class="tech-front">
+            <div class="tech-icon">🚁</div>
+            <h3 class="tech-title">Autonomous Drones</h3>
+            <p style="color:var(--accent-cyan); font-size:0.8rem">Rapid Response</p>
+          </div>
+          <div class="tech-back">
+            <h4 style="font-family:'Orbitron'; margin-bottom:1rem">Sky Swarm</h4>
+            <p>Navigate hazardous zones to map terrain, detect body heat signatures, and air-drop medical supplies.</p>
+            <div class="tech-example">Ex: Thermal Search Drones</div>
+          </div>
+        </div>
+      </div>
+      <!-- 6 -->
+      <div class="tech-card-wrapper">
+        <div class="tech-card">
+          <div class="tech-front">
+            <div class="tech-icon">📊</div>
+            <h3 class="tech-title">Big Data Analytics</h3>
+            <p style="color:var(--accent-cyan); font-size:0.8rem">Actionable Insights</p>
+          </div>
+          <div class="tech-back">
+            <h4 style="font-family:'Orbitron'; margin-bottom:1rem">Data Nexus</h4>
+            <p>Aggregates social media feeds, weather APIs, and sensor logs to create a unified situational awareness map.</p>
+            <div class="tech-example">Ex: Command Dashboard</div>
+          </div>
+        </div>
+      </div>
+      <!-- 7 -->
+      <div class="tech-card-wrapper">
+        <div class="tech-card">
+          <div class="tech-front">
+            <div class="tech-icon">📡</div>
+            <h3 class="tech-title">Mesh Networks</h3>
+            <p style="color:var(--accent-cyan); font-size:0.8rem">Resilient Comms</p>
+          </div>
+          <div class="tech-back">
+            <h4 style="font-family:'Orbitron'; margin-bottom:1rem">LoRaWAN</h4>
+            <p>Creates a localized communication web allowing responders to coordinate even when cellular towers collapse.</p>
+            <div class="tech-example">Ex: Emergency Radios</div>
+          </div>
+        </div>
+      </div>
+      <!-- 8 -->
+      <div class="tech-card-wrapper">
+        <div class="tech-card">
+          <div class="tech-front">
+            <div class="tech-icon">📱</div>
+            <h3 class="tech-title">Mobile Apps</h3>
+            <p style="color:var(--accent-cyan); font-size:0.8rem">Public Interface</p>
+          </div>
+          <div class="tech-back">
+            <h4 style="font-family:'Orbitron'; margin-bottom:1rem">Alert UI</h4>
+            <p>Pushes geolocation-based push notifications, offline evacuation routes, and digital SOS signaling to citizens.</p>
+            <div class="tech-example">Ex: Citizen Early Warning</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. GALLERY SECTION -->
+  <section id="gallery">
+    <h2 class="section-title hidden-scroll">Innovation Gallery</h2>
+    <div class="gallery-filters hidden-scroll">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="drones">Drones</button>
+      <button class="filter-btn" data-filter="control-rooms">Control Rooms</button>
+      <button class="filter-btn" data-filter="app-ui">App UI</button>
+      <button class="filter-btn" data-filter="sensors">Sensors</button>
+      <button class="filter-btn" data-filter="infrastructure">Infrastructure</button>
+    </div>
+    <div class="gallery-grid">
+      <!-- Generated via JS -->
+    </div>
+    
+    <!-- SYSTEM DEMO CAROUSEL -->
+    <div class="demo-carousel-section hidden-scroll" style="margin-top:4rem;">
+      <h3 style="text-align:center; font-family:'Orbitron'; margin-bottom:2rem; color:var(--accent-cyan)">System Demonstration</h3>
+      <div class="demo-carousel">
+        <button class="carousel-btn carousel-prev" aria-label="Previous">&#8249;</button>
+        <div class="carousel-track-wrap">
+          <div class="carousel-track">
+
+            <!-- Slide 1: RescueNet AI -->
+            <div class="carousel-slide active">
+              <div class="slide-visual">
+                <svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <filter id="glow1"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                  </defs>
+                  <!-- Background grid -->
+                  <rect width="760" height="340" fill="#071A2E"/>
+                  <g stroke="rgba(0,217,255,0.07)" stroke-width="1">
+                    <line x1="0" y1="85" x2="760" y2="85"/><line x1="0" y1="170" x2="760" y2="170"/><line x1="0" y1="255" x2="760" y2="255"/>
+                    <line x1="95" y1="0" x2="95" y2="340"/><line x1="190" y1="0" x2="190" y2="340"/><line x1="285" y1="0" x2="285" y2="340"/><line x1="380" y1="0" x2="380" y2="340"/><line x1="475" y1="0" x2="475" y2="340"/><line x1="570" y1="0" x2="570" y2="340"/><line x1="665" y1="0" x2="665" y2="340"/>
+                  </g>
+                  <!-- Input nodes -->
+                  <g filter="url(#glow1)">
+                    <circle cx="120" cy="90" r="34" fill="rgba(59,130,246,0.15)" stroke="#3B82F6" stroke-width="2"/>
+                    <text x="120" y="84" text-anchor="middle" fill="#3B82F6" font-size="22">🛰️</text>
+                    <text x="120" y="103" text-anchor="middle" fill="#3B82F6" font-size="9" font-family="Poppins,sans-serif">SATELLITE</text>
+                    <circle cx="120" cy="250" r="34" fill="rgba(59,130,246,0.15)" stroke="#3B82F6" stroke-width="2"/>
+                    <text x="120" y="244" text-anchor="middle" fill="#3B82F6" font-size="22">📡</text>
+                    <text x="120" y="263" text-anchor="middle" fill="#3B82F6" font-size="9" font-family="Poppins,sans-serif">IoT SENSORS</text>
+                    <circle cx="230" cy="170" r="34" fill="rgba(59,130,246,0.15)" stroke="#3B82F6" stroke-width="2"/>
+                    <text x="230" y="164" text-anchor="middle" fill="#3B82F6" font-size="22">📱</text>
+                    <text x="230" y="183" text-anchor="middle" fill="#3B82F6" font-size="9" font-family="Poppins,sans-serif">SOCIAL MEDIA</text>
+                  </g>
+                  <!-- Connection lines -->
+                  <g stroke="#00D9FF" stroke-width="1.5" stroke-dasharray="6,3" opacity="0.6">
+                    <line x1="154" y1="104" x2="344" y2="154"/><line x1="154" y1="236" x2="344" y2="186"/><line x1="264" y1="170" x2="344" y2="170"/>
+                  </g>
+                  <!-- AI Core -->
+                  <rect x="344" y="130" width="120" height="80" rx="10" fill="rgba(0,217,255,0.1)" stroke="#00D9FF" stroke-width="2" filter="url(#glow1)"/>
+                  <text x="404" y="163" text-anchor="middle" fill="#00D9FF" font-size="18">🧠</text>
+                  <text x="404" y="181" text-anchor="middle" fill="#00D9FF" font-size="10" font-family="Orbitron,sans-serif" font-weight="700">AI ENGINE</text>
+                  <text x="404" y="196" text-anchor="middle" fill="rgba(0,217,255,0.7)" font-size="8" font-family="Poppins,sans-serif">RESCUENET</text>
+                  <!-- Output lines -->
+                  <g stroke="#22C55E" stroke-width="1.5" stroke-dasharray="6,3" opacity="0.6">
+                    <line x1="464" y1="154" x2="590" y2="100"/><line x1="464" y1="170" x2="590" y2="170"/><line x1="464" y1="186" x2="590" y2="240"/>
+                  </g>
+                  <!-- Output nodes -->
+                  <g filter="url(#glow1)">
+                    <circle cx="630" cy="95" r="34" fill="rgba(34,197,94,0.15)" stroke="#22C55E" stroke-width="2"/>
+                    <text x="630" y="89" text-anchor="middle" fill="#22C55E" font-size="22">🚒</text>
+                    <text x="630" y="108" text-anchor="middle" fill="#22C55E" font-size="9" font-family="Poppins,sans-serif">RESCUE</text>
+                    <circle cx="630" cy="170" r="34" fill="rgba(34,197,94,0.15)" stroke="#22C55E" stroke-width="2"/>
+                    <text x="630" y="164" text-anchor="middle" fill="#22C55E" font-size="22">🏥</text>
+                    <text x="630" y="183" text-anchor="middle" fill="#22C55E" font-size="9" font-family="Poppins,sans-serif">MEDICAL</text>
+                    <circle cx="630" cy="245" r="34" fill="rgba(34,197,94,0.15)" stroke="#22C55E" stroke-width="2"/>
+                    <text x="630" y="239" text-anchor="middle" fill="#22C55E" font-size="22">🚌</text>
+                    <text x="630" y="258" text-anchor="middle" fill="#22C55E" font-size="9" font-family="Poppins,sans-serif">EVACUATION</text>
+                  </g>
+                  <!-- Title -->
+                  <text x="380" y="320" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="11" font-family="Poppins,sans-serif">RescueNet AI — Multi-source data fusion for automated rescue coordination</text>
+                </svg>
+              </div>
+              <div class="slide-info">
+                <div class="slide-num">01 / 06</div>
+                <h4>🤖 RescueNet AI</h4>
+                <p>Fuses satellite, sensor & social data through an AI engine to automatically coordinate rescue teams, medical aid, and evacuations in real time.</p>
+              </div>
+            </div>
+
+            <!-- Slide 2: Smart Flood Monitoring -->
+            <div class="carousel-slide">
+              <div class="slide-visual">
+                <svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg">
+                  <defs><filter id="glow2"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+                  <rect width="760" height="340" fill="#071A2E"/>
+                  <g stroke="rgba(0,217,255,0.07)" stroke-width="1">
+                    <line x1="0" y1="85" x2="760" y2="85"/><line x1="0" y1="170" x2="760" y2="170"/><line x1="0" y1="255" x2="760" y2="255"/>
+                  </g>
+                  <!-- River path -->
+                  <path d="M 30 200 Q 130 160 200 200 Q 280 240 370 195 Q 450 155 530 200 Q 610 240 730 195" fill="none" stroke="#3B82F6" stroke-width="18" opacity="0.25"/>
+                  <path d="M 30 200 Q 130 160 200 200 Q 280 240 370 195 Q 450 155 530 200 Q 610 240 730 195" fill="none" stroke="#3B82F6" stroke-width="4" opacity="0.7" stroke-dasharray="12,4"/>
+                  <!-- Water level sensors -->
+                  <g filter="url(#glow2)">
+                    <rect x="172" y="148" width="12" height="50" rx="3" fill="#00D9FF" opacity="0.8"/>
+                    <circle cx="178" cy="144" r="8" fill="rgba(0,217,255,0.2)" stroke="#00D9FF" stroke-width="1.5"/>
+                    <text x="178" y="130" text-anchor="middle" fill="#00D9FF" font-size="8" font-family="Poppins,sans-serif">SENSOR</text>
+                    <rect x="362" y="148" width="12" height="50" rx="3" fill="#00D9FF" opacity="0.8"/>
+                    <circle cx="368" cy="144" r="8" fill="rgba(0,217,255,0.2)" stroke="#00D9FF" stroke-width="1.5"/>
+                    <text x="368" y="130" text-anchor="middle" fill="#00D9FF" font-size="8" font-family="Poppins,sans-serif">SENSOR</text>
+                    <rect x="552" y="148" width="12" height="50" rx="3" fill="#00D9FF" opacity="0.8"/>
+                    <circle cx="558" cy="144" r="8" fill="rgba(0,217,255,0.2)" stroke="#00D9FF" stroke-width="1.5"/>
+                    <text x="558" y="130" text-anchor="middle" fill="#00D9FF" font-size="8" font-family="Poppins,sans-serif">SENSOR</text>
+                  </g>
+                  <!-- Data lines going up -->
+                  <g stroke="#00D9FF" stroke-width="1" stroke-dasharray="4,3" opacity="0.5">
+                    <line x1="178" y1="136" x2="290" y2="75"/><line x1="368" y1="136" x2="350" y2="75"/><line x1="558" y1="136" x2="420" y2="75"/>
+                  </g>
+                  <!-- AI box -->
+                  <rect x="280" y="30" width="160" height="55" rx="8" fill="rgba(0,217,255,0.1)" stroke="#00D9FF" stroke-width="2" filter="url(#glow2)"/>
+                  <text x="360" y="52" text-anchor="middle" fill="#00D9FF" font-size="16">🧠</text>
+                  <text x="360" y="68" text-anchor="middle" fill="#00D9FF" font-size="10" font-family="Orbitron,sans-serif">AI PREDICTION MODEL</text>
+                  <!-- Output: alert + evacuate -->
+                  <g stroke="#FF6B35" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.7">
+                    <line x1="280" y1="75" x2="140" y2="240"/><line x1="440" y1="75" x2="600" y2="240"/>
+                  </g>
+                  <!-- 72hr badge -->
+                  <circle cx="360" cy="140" r="28" fill="rgba(255,107,53,0.15)" stroke="#FF6B35" stroke-width="2" filter="url(#glow2)"/>
+                  <text x="360" y="136" text-anchor="middle" fill="#FF6B35" font-size="13" font-family="Orbitron,sans-serif" font-weight="700">72h</text>
+                  <text x="360" y="151" text-anchor="middle" fill="#FF6B35" font-size="8" font-family="Poppins,sans-serif">ADVANCE</text>
+                  <!-- Alerts -->
+                  <g filter="url(#glow2)">
+                    <rect x="65" y="248" width="120" height="54" rx="8" fill="rgba(255,107,53,0.1)" stroke="#FF6B35" stroke-width="1.5"/>
+                    <text x="125" y="268" text-anchor="middle" fill="#FF6B35" font-size="18">📲</text>
+                    <text x="125" y="284" text-anchor="middle" fill="#FF6B35" font-size="9" font-family="Poppins,sans-serif">SMS ALERTS</text>
+                    <text x="125" y="295" text-anchor="middle" fill="rgba(255,107,53,0.7)" font-size="8" font-family="Poppins,sans-serif">200,000+ citizens</text>
+                    <rect x="315" y="248" width="130" height="54" rx="8" fill="rgba(255,107,53,0.1)" stroke="#FF6B35" stroke-width="1.5"/>
+                    <text x="380" y="268" text-anchor="middle" fill="#FF6B35" font-size="18">🗺️</text>
+                    <text x="380" y="284" text-anchor="middle" fill="#FF6B35" font-size="9" font-family="Poppins,sans-serif">EVACUATION ROUTES</text>
+                    <text x="380" y="295" text-anchor="middle" fill="rgba(255,107,53,0.7)" font-size="8" font-family="Poppins,sans-serif">Auto-generated</text>
+                    <rect x="565" y="248" width="120" height="54" rx="8" fill="rgba(34,197,94,0.1)" stroke="#22C55E" stroke-width="1.5"/>
+                    <text x="625" y="268" text-anchor="middle" fill="#22C55E" font-size="18">🏘️</text>
+                    <text x="625" y="284" text-anchor="middle" fill="#22C55E" font-size="9" font-family="Poppins,sans-serif">SHELTERS OPEN</text>
+                    <text x="625" y="295" text-anchor="middle" fill="rgba(34,197,94,0.7)" font-size="8" font-family="Poppins,sans-serif">Real-time status</text>
+                  </g>
+                  <text x="380" y="328" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="11" font-family="Poppins,sans-serif">Smart Flood Monitoring — IoT sensor grid with 72-hour AI flood prediction</text>
+                </svg>
+              </div>
+              <div class="slide-info">
+                <div class="slide-num">02 / 06</div>
+                <h4>🌊 Smart Flood Monitoring</h4>
+                <p>River IoT sensors feed an AI model that predicts flood zones 72 hours in advance, automatically triggering community alerts and evacuation plans.</p>
+              </div>
+            </div>
+
+            <!-- Slide 3: AI Earthquake Prediction -->
+            <div class="carousel-slide">
+              <div class="slide-visual">
+                <svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg">
+                  <defs><filter id="glow3"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+                  <rect width="760" height="340" fill="#071A2E"/>
+                  <!-- Ground layers -->
+                  <rect x="0" y="200" width="760" height="30" fill="rgba(139,92,246,0.08)" stroke="rgba(139,92,246,0.3)" stroke-width="1"/>
+                  <rect x="0" y="228" width="760" height="30" fill="rgba(139,92,246,0.05)" stroke="rgba(139,92,246,0.2)" stroke-width="1"/>
+                  <rect x="0" y="256" width="760" height="50" fill="rgba(255,107,53,0.05)" stroke="rgba(255,107,53,0.2)" stroke-width="1"/>
+                  <text x="20" y="219" fill="rgba(139,92,246,0.6)" font-size="9" font-family="Poppins,sans-serif">CRUST LAYER</text>
+                  <text x="20" y="247" fill="rgba(139,92,246,0.5)" font-size="9" font-family="Poppins,sans-serif">UPPER MANTLE</text>
+                  <text x="20" y="278" fill="rgba(255,107,53,0.5)" font-size="9" font-family="Poppins,sans-serif">TECTONIC BOUNDARY</text>
+                  <!-- Seismic sensors on surface -->
+                  <g filter="url(#glow3)">
+                    <polygon points="120,200 128,185 112,185" fill="rgba(0,217,255,0.3)" stroke="#00D9FF" stroke-width="1.5"/>
+                    <text x="120" y="178" text-anchor="middle" fill="#00D9FF" font-size="8" font-family="Poppins,sans-serif">S1</text>
+                    <polygon points="280,200 288,185 272,185" fill="rgba(0,217,255,0.3)" stroke="#00D9FF" stroke-width="1.5"/>
+                    <text x="280" y="178" text-anchor="middle" fill="#00D9FF" font-size="8" font-family="Poppins,sans-serif">S2</text>
+                    <polygon points="450,200 458,185 442,185" fill="rgba(0,217,255,0.3)" stroke="#00D9FF" stroke-width="1.5"/>
+                    <text x="450" y="178" text-anchor="middle" fill="#00D9FF" font-size="8" font-family="Poppins,sans-serif">S3</text>
+                    <polygon points="620,200 628,185 612,185" fill="rgba(0,217,255,0.3)" stroke="#00D9FF" stroke-width="1.5"/>
+                    <text x="620" y="178" text-anchor="middle" fill="#00D9FF" font-size="8" font-family="Poppins,sans-serif">S4</text>
+                  </g>
+                  <!-- Seismic waves (sine curves) -->
+                  <path d="M 40 120 Q 60 100 80 120 Q 100 140 120 120 Q 140 100 160 120 Q 180 140 200 120 Q 220 100 240 120 Q 260 140 280 120 Q 300 100 320 120 Q 340 140 360 120" fill="none" stroke="#00D9FF" stroke-width="2" opacity="0.6"/>
+                  <!-- Bigger wave (pre-quake) -->
+                  <path d="M 360 120 Q 390 70 420 120 Q 450 170 480 120 Q 510 70 540 120 Q 570 170 600 120 Q 630 70 660 120 Q 690 170 720 120" fill="none" stroke="#FF6B35" stroke-width="2.5" opacity="0.8" filter="url(#glow3)"/>
+                  <!-- Threshold line -->
+                  <line x1="40" y1="90" x2="720" y2="90" stroke="#EAB308" stroke-width="1" stroke-dasharray="8,4" opacity="0.7"/>
+                  <text x="730" y="94" fill="#EAB308" font-size="9" font-family="Poppins,sans-serif">ALERT</text>
+                  <!-- Deep learning box -->
+                  <rect x="290" y="20" width="180" height="55" rx="8" fill="rgba(0,217,255,0.1)" stroke="#00D9FF" stroke-width="2" filter="url(#glow3)"/>
+                  <text x="380" y="43" text-anchor="middle" fill="#00D9FF" font-size="16">🧠</text>
+                  <text x="380" y="59" text-anchor="middle" fill="#00D9FF" font-size="10" font-family="Orbitron,sans-serif">DEEP LEARNING</text>
+                  <!-- Warning output -->
+                  <g filter="url(#glow3)">
+                    <polygon points="620,30 660,30 680,62 640,82 600,62" fill="rgba(255,107,53,0.15)" stroke="#FF6B35" stroke-width="2"/>
+                    <text x="640" y="52" text-anchor="middle" fill="#FF6B35" font-size="18">⚠️</text>
+                    <text x="640" y="72" text-anchor="middle" fill="#FF6B35" font-size="8" font-family="Poppins,sans-serif">ALERT</text>
+                  </g>
+                  <line x1="470" y1="47" x2="600" y2="52" stroke="#FF6B35" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.7"/>
+                  <line x1="380" y1="75" x2="380" y2="120" stroke="#00D9FF" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+                  <text x="380" y="330" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="11" font-family="Poppins,sans-serif">AI Earthquake Prediction — seismic pattern recognition with 72-hour warning window</text>
+                </svg>
+              </div>
+              <div class="slide-info">
+                <div class="slide-num">03 / 06</div>
+                <h4>🌍 AI Earthquake Prediction</h4>
+                <p>Seismic sensors at tectonic boundaries detect microseismic anomalies fed into deep learning models to identify pre-earthquake signatures 72 hours early.</p>
+              </div>
+            </div>
+
+            <!-- Slide 4: Drone Rescue System -->
+            <div class="carousel-slide">
+              <div class="slide-visual">
+                <svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg">
+                  <defs><filter id="glow4"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+                  <rect width="760" height="340" fill="#071A2E"/>
+                  <!-- Search grid -->
+                  <g stroke="rgba(0,217,255,0.12)" stroke-width="1">
+                    <line x1="120" y1="60" x2="120" y2="290"/><line x1="215" y1="60" x2="215" y2="290"/>
+                    <line x1="310" y1="60" x2="310" y2="290"/><line x1="405" y1="60" x2="405" y2="290"/>
+                    <line x1="500" y1="60" x2="500" y2="290"/><line x1="595" y1="60" x2="595" y2="290"/>
+                    <line x1="120" y1="60" x2="690" y2="60"/><line x1="120" y1="130" x2="690" y2="130"/>
+                    <line x1="120" y1="200" x2="690" y2="200"/><line x1="120" y1="270" x2="690" y2="270"/>
+                    <rect x="120" y="60" width="570" height="210" stroke="rgba(0,217,255,0.3)" stroke-width="1.5" fill="none"/>
+                  </g>
+                  <!-- Drone icons -->
+                  <g filter="url(#glow4)">
+                    <!-- Drone 1 (active scanning) -->
+                    <circle cx="215" cy="95" r="22" fill="rgba(0,217,255,0.15)" stroke="#00D9FF" stroke-width="2"/>
+                    <text x="215" y="102" text-anchor="middle" fill="#00D9FF" font-size="22">🚁</text>
+                    <!-- scan radius -->
+                    <circle cx="215" cy="95" r="40" fill="none" stroke="#00D9FF" stroke-width="1" stroke-dasharray="4,3" opacity="0.4"/>
+                    <!-- Drone 2 -->
+                    <circle cx="500" cy="95" r="22" fill="rgba(0,217,255,0.15)" stroke="#00D9FF" stroke-width="2"/>
+                    <text x="500" y="102" text-anchor="middle" fill="#00D9FF" font-size="22">🚁</text>
+                    <circle cx="500" cy="95" r="40" fill="none" stroke="#00D9FF" stroke-width="1" stroke-dasharray="4,3" opacity="0.4"/>
+                    <!-- Drone 3 -->
+                    <circle cx="310" cy="235" r="22" fill="rgba(0,217,255,0.15)" stroke="#00D9FF" stroke-width="2"/>
+                    <text x="310" y="242" text-anchor="middle" fill="#00D9FF" font-size="22">🚁</text>
+                    <circle cx="310" cy="235" r="40" fill="none" stroke="#00D9FF" stroke-width="1" stroke-dasharray="4,3" opacity="0.4"/>
+                  </g>
+                  <!-- Thermal hotspot (survivor) -->
+                  <circle cx="405" cy="165" r="18" fill="rgba(255,107,53,0.35)" stroke="#FF6B35" stroke-width="2.5" filter="url(#glow4)"/>
+                  <circle cx="405" cy="165" r="30" fill="none" stroke="#FF6B35" stroke-width="1" opacity="0.5"/>
+                  <circle cx="405" cy="165" r="45" fill="none" stroke="#FF6B35" stroke-width="0.5" opacity="0.3"/>
+                  <text x="405" y="170" text-anchor="middle" fill="#FF6B35" font-size="14">🔴</text>
+                  <text x="405" y="195" text-anchor="middle" fill="#FF6B35" font-size="9" font-family="Poppins,sans-serif" filter="url(#glow4)">HEAT SIGNATURE</text>
+                  <!-- Supply drop path -->
+                  <g opacity="0.7">
+                    <path d="M 595 165 L 460 165" stroke="#22C55E" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arr)"/>
+                    <rect x="615" y="145" width="55" height="42" rx="6" fill="rgba(34,197,94,0.15)" stroke="#22C55E" stroke-width="1.5"/>
+                    <text x="642" y="164" text-anchor="middle" fill="#22C55E" font-size="16">📦</text>
+                    <text x="642" y="180" text-anchor="middle" fill="#22C55E" font-size="8" font-family="Poppins,sans-serif">SUPPLIES</text>
+                  </g>
+                  <!-- Drone path line -->
+                  <path d="M 500 115 Q 460 145 430 165" fill="none" stroke="#00D9FF" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.5"/>
+                  <!-- Legend -->
+                  <rect x="30" y="60" width="70" height="70" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                  <text x="65" y="82" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="8" font-family="Poppins,sans-serif">LEGEND</text>
+                  <circle cx="45" cy="96" r="5" fill="rgba(0,217,255,0.4)" stroke="#00D9FF" stroke-width="1"/>
+                  <text x="75" y="99" text-anchor="middle" fill="#00D9FF" font-size="8" font-family="Poppins,sans-serif">Drone</text>
+                  <circle cx="45" cy="112" r="5" fill="rgba(255,107,53,0.4)" stroke="#FF6B35" stroke-width="1"/>
+                  <text x="75" y="115" text-anchor="middle" fill="#FF6B35" font-size="8" font-family="Poppins,sans-serif">Survivor</text>
+                  <circle cx="45" cy="128" r="5" fill="rgba(34,197,94,0.4)" stroke="#22C55E" stroke-width="1"/>
+                  <text x="75" y="131" text-anchor="middle" fill="#22C55E" font-size="8" font-family="Poppins,sans-serif">Drop</text>
+                  <text x="380" y="328" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="11" font-family="Poppins,sans-serif">Drone Rescue System — autonomous swarm search, thermal detection &amp; supply delivery</text>
+                </svg>
+              </div>
+              <div class="slide-info">
+                <div class="slide-num">04 / 06</div>
+                <h4>🚁 Drone Rescue System</h4>
+                <p>Autonomous drone swarms execute systematic grid searches using thermal cameras to locate survivors in inaccessible zones and deliver critical supplies.</p>
+              </div>
+            </div>
+
+            <!-- Slide 5: Emergency Communication Network -->
+            <div class="carousel-slide">
+              <div class="slide-visual">
+                <svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg">
+                  <defs><filter id="glow5"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+                  <rect width="760" height="340" fill="#071A2E"/>
+                  <!-- Satellite in sky -->
+                  <g filter="url(#glow5)">
+                    <rect x="340" y="15" width="80" height="36" rx="6" fill="rgba(0,217,255,0.1)" stroke="#00D9FF" stroke-width="2"/>
+                    <text x="380" y="38" text-anchor="middle" fill="#00D9FF" font-size="20">🛰️</text>
+                    <rect x="308" y="28" width="30" height="10" rx="2" fill="rgba(0,217,255,0.3)" stroke="#00D9FF" stroke-width="1"/>
+                    <rect x="422" y="28" width="30" height="10" rx="2" fill="rgba(0,217,255,0.3)" stroke="#00D9FF" stroke-width="1"/>
+                    <!-- Satellite signal waves -->
+                    <path d="M 380 51 Q 290 80 200 140" fill="none" stroke="#00D9FF" stroke-width="1.5" stroke-dasharray="6,3" opacity="0.6"/>
+                    <path d="M 380 51 Q 470 80 560 140" fill="none" stroke="#00D9FF" stroke-width="1.5" stroke-dasharray="6,3" opacity="0.6"/>
+                  </g>
+                  <!-- Broken tower -->
+                  <g opacity="0.5">
+                    <line x1="380" y1="90" x2="380" y2="170" stroke="#EF4444" stroke-width="3" stroke-dasharray="8,4"/>
+                    <line x1="355" y1="130" x2="405" y2="130" stroke="#EF4444" stroke-width="2"/>
+                    <text x="380" y="185" text-anchor="middle" fill="#EF4444" font-size="8" font-family="Poppins,sans-serif">TOWER DOWN</text>
+                  </g>
+                  <!-- Mesh nodes -->
+                  <g filter="url(#glow5)">
+                    <circle cx="160" cy="200" r="20" fill="rgba(59,130,246,0.2)" stroke="#3B82F6" stroke-width="2"/>
+                    <text x="160" y="207" text-anchor="middle" fill="#3B82F6" font-size="18">📡</text>
+                    <circle cx="290" cy="245" r="20" fill="rgba(59,130,246,0.2)" stroke="#3B82F6" stroke-width="2"/>
+                    <text x="290" y="252" text-anchor="middle" fill="#3B82F6" font-size="18">📡</text>
+                    <circle cx="470" cy="245" r="20" fill="rgba(59,130,246,0.2)" stroke="#3B82F6" stroke-width="2"/>
+                    <text x="470" y="252" text-anchor="middle" fill="#3B82F6" font-size="18">📡</text>
+                    <circle cx="600" cy="200" r="20" fill="rgba(59,130,246,0.2)" stroke="#3B82F6" stroke-width="2"/>
+                    <text x="600" y="207" text-anchor="middle" fill="#3B82F6" font-size="18">📡</text>
+                    <circle cx="120" cy="280" r="16" fill="rgba(34,197,94,0.2)" stroke="#22C55E" stroke-width="1.5"/>
+                    <text x="120" y="287" text-anchor="middle" fill="#22C55E" font-size="14">👥</text>
+                    <circle cx="640" cy="280" r="16" fill="rgba(34,197,94,0.2)" stroke="#22C55E" stroke-width="1.5"/>
+                    <text x="640" y="287" text-anchor="middle" fill="#22C55E" font-size="14">👥</text>
+                  </g>
+                  <!-- Mesh connections -->
+                  <g stroke="#3B82F6" stroke-width="1.5" opacity="0.5">
+                    <line x1="180" y1="200" x2="270" y2="245"/><line x1="310" y1="245" x2="450" y2="245"/>
+                    <line x1="490" y1="245" x2="580" y2="200"/><line x1="160" y1="220" x2="160" y2="264"/>
+                    <line x1="600" y1="220" x2="600" y2="264"/><line x1="136" y1="280" x2="270" y2="260"/>
+                    <line x1="624" y1="280" x2="490" y2="260"/>
+                    <!-- Satellite to mesh -->
+                    <line x1="200" y1="140" x2="160" y2="182" stroke="#00D9FF" opacity="0.7"/>
+                    <line x1="560" y1="140" x2="600" y2="182" stroke="#00D9FF" opacity="0.7"/>
+                  </g>
+                  <!-- Signal pulses (animated via CSS would be ideal, shown static) -->
+                  <circle cx="290" cy="245" r="35" fill="none" stroke="#3B82F6" stroke-width="1" stroke-dasharray="3,4" opacity="0.3"/>
+                  <circle cx="470" cy="245" r="35" fill="none" stroke="#3B82F6" stroke-width="1" stroke-dasharray="3,4" opacity="0.3"/>
+                  <text x="380" y="328" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="11" font-family="Poppins,sans-serif">Emergency Comm Network — self-healing mesh + satellite backhaul when towers fail</text>
+                </svg>
+              </div>
+              <div class="slide-info">
+                <div class="slide-num">05 / 06</div>
+                <h4>📡 Emergency Comm Network</h4>
+                <p>When cellular towers collapse, solar mesh relay nodes self-organize into a resilient network with satellite backhaul keeping all responders connected.</p>
+              </div>
+            </div>
+
+            <!-- Slide 6: Command Dashboard -->
+            <div class="carousel-slide">
+              <div class="slide-visual">
+                <svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg">
+                  <defs><filter id="glow6"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+                  <rect width="760" height="340" fill="#071A2E"/>
+                  <!-- Monitor frame -->
+                  <rect x="60" y="25" width="640" height="270" rx="12" fill="rgba(16,42,67,0.8)" stroke="#00D9FF" stroke-width="2" filter="url(#glow6)"/>
+                  <!-- Top bar -->
+                  <rect x="60" y="25" width="640" height="32" rx="12" fill="rgba(0,217,255,0.1)"/>
+                  <circle cx="82" cy="41" r="5" fill="#FF6B35"/><circle cx="98" cy="41" r="5" fill="#EAB308"/><circle cx="114" cy="41" r="5" fill="#22C55E"/>
+                  <text x="380" y="46" text-anchor="middle" fill="#00D9FF" font-size="11" font-family="Orbitron,sans-serif">INNOVATION HUB — GLOBAL COMMAND CENTER</text>
+                  <!-- Left panel: Map -->
+                  <rect x="75" y="67" width="230" height="170" rx="6" fill="rgba(0,0,0,0.3)" stroke="rgba(0,217,255,0.2)" stroke-width="1"/>
+                  <text x="190" y="83" text-anchor="middle" fill="rgba(0,217,255,0.6)" font-size="9" font-family="Poppins,sans-serif">LIVE DISASTER MAP</text>
+                  <!-- Map dots -->
+                  <g opacity="0.8">
+                    <circle cx="140" cy="130" r="5" fill="#3B82F6"/><circle cx="200" cy="110" r="4" fill="#EF4444"/>
+                    <circle cx="165" cy="160" r="4" fill="#EAB308"/><circle cx="245" cy="145" r="5" fill="#A855F7"/>
+                    <circle cx="125" cy="195" r="4" fill="#22C55E"/><circle cx="220" cy="190" r="4" fill="#3B82F6"/>
+                    <circle cx="280" cy="170" r="3" fill="#EF4444"/>
+                  </g>
+                  <path d="M 85 100 L 300 100 L 300 230 L 85 230 Z" fill="rgba(59,130,246,0.04)" stroke="rgba(59,130,246,0.15)" stroke-width="0.5"/>
+                  <!-- Center panel: Chart -->
+                  <rect x="318" y="67" width="210" height="80" rx="6" fill="rgba(0,0,0,0.3)" stroke="rgba(0,217,255,0.2)" stroke-width="1"/>
+                  <text x="423" y="83" text-anchor="middle" fill="rgba(0,217,255,0.6)" font-size="9" font-family="Poppins,sans-serif">INCIDENT TIMELINE</text>
+                  <polyline points="330,135 355,115 380,125 405,98 430,108 455,88 480,95 510,80" fill="none" stroke="#00D9FF" stroke-width="2"/>
+                  <polyline points="330,135 355,115 380,125 405,98 430,108 455,88 480,95 510,80 510,140 330,140" fill="rgba(0,217,255,0.08)" stroke="none"/>
+                  <!-- Center panel: Stats -->
+                  <rect x="318" y="157" width="210" height="80" rx="6" fill="rgba(0,0,0,0.3)" stroke="rgba(0,217,255,0.2)" stroke-width="1"/>
+                  <text x="423" y="173" text-anchor="middle" fill="rgba(0,217,255,0.6)" font-size="9" font-family="Poppins,sans-serif">ACTIVE RESOURCES</text>
+                  <g font-family="Orbitron,sans-serif" font-size="18" font-weight="700" filter="url(#glow6)">
+                    <text x="350" y="210" text-anchor="middle" fill="#FF6B35">47</text>
+                    <text x="350" y="223" text-anchor="middle" fill="rgba(255,107,53,0.6)" font-size="8" font-family="Poppins,sans-serif">ALERTS</text>
+                    <text x="423" y="210" text-anchor="middle" fill="#00D9FF">128</text>
+                    <text x="423" y="223" text-anchor="middle" fill="rgba(0,217,255,0.6)" font-size="8" font-family="Poppins,sans-serif">RESPONDERS</text>
+                    <text x="498" y="210" text-anchor="middle" fill="#22C55E">12</text>
+                    <text x="498" y="223" text-anchor="middle" fill="rgba(34,197,94,0.6)" font-size="8" font-family="Poppins,sans-serif">DRONES</text>
+                  </g>
+                  <!-- Right panel: Team list -->
+                  <rect x="541" y="67" width="145" height="170" rx="6" fill="rgba(0,0,0,0.3)" stroke="rgba(0,217,255,0.2)" stroke-width="1"/>
+                  <text x="613" y="83" text-anchor="middle" fill="rgba(0,217,255,0.6)" font-size="9" font-family="Poppins,sans-serif">TEAM STATUS</text>
+                  <g font-family="Poppins,sans-serif" font-size="8">
+                    <rect x="551" y="90" width="125" height="20" rx="3" fill="rgba(34,197,94,0.1)"/><circle cx="562" cy="100" r="4" fill="#22C55E"/><text x="572" y="104" fill="#fff">Alpha Team — Active</text>
+                    <rect x="551" y="115" width="125" height="20" rx="3" fill="rgba(34,197,94,0.1)"/><circle cx="562" cy="125" r="4" fill="#22C55E"/><text x="572" y="129" fill="#fff">Beta Team — En Route</text>
+                    <rect x="551" y="140" width="125" height="20" rx="3" fill="rgba(255,107,53,0.1)"/><circle cx="562" cy="150" r="4" fill="#FF6B35"/><text x="572" y="154" fill="#fff">Gamma — Standby</text>
+                    <rect x="551" y="165" width="125" height="20" rx="3" fill="rgba(59,130,246,0.1)"/><circle cx="562" cy="175" r="4" fill="#3B82F6"/><text x="572" y="179" fill="#fff">Delta — Deploying</text>
+                    <rect x="551" y="190" width="125" height="20" rx="3" fill="rgba(34,197,94,0.1)"/><circle cx="562" cy="200" r="4" fill="#22C55E"/><text x="572" y="204" fill="#fff">Medical — On-site</text>
+                    <rect x="551" y="215" width="125" height="20" rx="3" fill="rgba(59,130,246,0.1)"/><circle cx="562" cy="225" r="4" fill="#3B82F6"/><text x="572" y="229" fill="#fff">Air Support — Active</text>
+                  </g>
+                  <!-- Bottom bar -->
+                  <rect x="75" y="247" width="630" height="38" rx="6" fill="rgba(0,0,0,0.4)" stroke="rgba(0,217,255,0.1)" stroke-width="1"/>
+                  <text x="190" y="271" text-anchor="middle" fill="#22C55E" font-size="9" font-family="Poppins,sans-serif">● SYSTEM ONLINE</text>
+                  <text x="380" y="271" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9" font-family="Poppins,sans-serif">Last sync: 0.3s ago  |  AI Confidence: 97.4%  |  Uptime: 99.999%</text>
+                  <text x="580" y="271" text-anchor="middle" fill="#FF6B35" font-size="9" font-family="Poppins,sans-serif">● 3 CRITICAL ALERTS</text>
+                  <text x="380" y="325" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="11" font-family="Poppins,sans-serif">Disaster Relief Command Dashboard — unified AI-powered situational awareness platform</text>
+                </svg>
+              </div>
+              <div class="slide-info">
+                <div class="slide-num">06 / 06</div>
+                <h4>🖥️ Command Dashboard</h4>
+                <p>A cloud-based command center unifying live maps, team status, incident timelines, and AI analytics into a single interface for coordinating all response operations.</p>
+              </div>
+            </div>
+
+          </div><!-- end carousel-track -->
+        </div><!-- end carousel-track-wrap -->
+        <button class="carousel-btn carousel-next" aria-label="Next">&#8250;</button>
+      </div><!-- end demo-carousel -->
+      <div class="carousel-dots">
+        <span class="c-dot active" data-slide="0"></span>
+        <span class="c-dot" data-slide="1"></span>
+        <span class="c-dot" data-slide="2"></span>
+        <span class="c-dot" data-slide="3"></span>
+        <span class="c-dot" data-slide="4"></span>
+        <span class="c-dot" data-slide="5"></span>
+      </div>
+    </div><!-- end demo-carousel-section -->
+  </section>
+
+  <!-- 10. MAP SECTION -->
+  <section id="map-section">
+    <h2 class="section-title hidden-scroll">Live Disaster Map</h2>
+    <p style="text-align:center; margin-bottom:2rem; color:var(--text-secondary);" class="hidden-scroll">Real-time global monitoring powered by AI analysis and IoT sensor grids.</p>
+    <div class="map-container hidden-scroll">
+      <div id="leaflet-map"></div>
+      <div class="map-legend glass">
+        <h5 style="margin-bottom:0.5rem; border-bottom:1px solid rgba(255,255,255,0.2); padding-bottom:0.2rem">Legend</h5>
+        <div class="legend-item"><div class="legend-color" style="background:#3B82F6"></div> Flood</div>
+        <div class="legend-item"><div class="legend-color" style="background:#EF4444"></div> Fire</div>
+        <div class="legend-item"><div class="legend-color" style="background:#EAB308"></div> Earthquake</div>
+        <div class="legend-item"><div class="legend-color" style="background:#A855F7"></div> Cyclone</div>
+        <div class="legend-item"><div class="legend-color" style="background:#22C55E"></div> Shelter</div>
+        <div class="legend-item"><div class="legend-color" style="background:#fff; border:2px solid #EF4444"></div> Hospital</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. FEEDBACK SECTION -->
+  <section id="feedback">
+    <h2 class="section-title hidden-scroll">Share Your Feedback</h2>
+    <div class="feedback-container hidden-scroll">
+      <div class="feedback-info glass">
+        <h3 style="font-family:'Orbitron'; color:var(--accent-cyan); margin-bottom:1rem;">Help Us Innovate</h3>
+        <p style="color:var(--text-secondary); margin-bottom:2rem;">Your insights drive our technology forward. Whether you are a first responder, a policy maker, or a concerned citizen, we want to hear how our solutions can better serve communities.</p>
+        <div style="padding:1.5rem; background:rgba(0,217,255,0.05); border-left:4px solid var(--accent-cyan); border-radius:4px; margin-bottom:2rem;">
+          <p style="font-style:italic; font-size:0.9rem;">"The continuous feedback loop from end-users is what makes the Innovation Hub's systems so reliable in the field."</p>
+          <p style="font-size:0.8rem; color:var(--accent-cyan); margin-top:0.5rem;">— Global Relief Agency</p>
+        </div>
+        <a href="https://forms.gle/bU9q8ykRV4CyJhjUA" target="_blank" class="btn btn-primary" style="width:fit-content">Open Full Survey Form ↗</a>
+      </div>
+      
+      <form id="feedback-form" class="feedback-form glass">
+        <h3 style="font-family:'Orbitron'">Quick Feedback</h3>
+        <input type="text" required placeholder="Your Name">
+        <input type="email" required placeholder="Email Address">
+        <input type="text" required placeholder="City / Country">
+        <div>
+          <label style="display:block; margin-bottom:0.5rem; font-size:0.9rem; color:var(--text-secondary)">Rate our solutions:</label>
+          <div class="stars">
+            <span data-val="1">★</span><span data-val="2">★</span><span data-val="3">★</span><span data-val="4">★</span><span data-val="5">★</span>
+          </div>
+          <input type="hidden" id="rating-input" required>
+        </div>
+        <textarea required rows="4" placeholder="How can we improve disaster management technology?"></textarea>
+        <button type="submit" class="btn btn-outline" style="align-self:flex-start">Submit Feedback</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 12. CONTACT SECTION -->
+  <section id="contact">
+    <h2 class="section-title hidden-scroll">Contact Us</h2>
+    <div class="contact-grid hidden-scroll">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">🏫</div>
+          <div>
+            <h4 style="font-family:'Orbitron'">Institute</h4>
+            <p style="color:var(--text-secondary); font-size:0.9rem;">National Disaster Response Force (NDRF)</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <h4 style="font-family:'Orbitron'">Email</h4>
+            <p style="color:var(--text-secondary); font-size:0.9rem;">innovationhub.webx@gmail.com</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4 style="font-family:'Orbitron'">Phone</h4>
+            <p style="color:var(--text-secondary); font-size:0.9rem;">011-23438017</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4 style="font-family:'Orbitron'">Address</h4>
+            <p style="color:var(--text-secondary); font-size:0.9rem;">6th Floor, NDCC-II Building, Jai Singh Road, New Delhi - 110001</p>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="https://www.instagram.com/innovationhub.webx?igsh=b2oxd3UwbmN6dmRu" title="Instagram" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" title="Facebook" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" title="LinkedIn" aria-label="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+      
+      <div style="display:flex; flex-direction:column; gap:1.5rem;">
+        <div class="contact-card glass">
+          <h4>Partner With Us</h4>
+          <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:1rem;">Interested in deploying our tech in your region?</p>
+          <button class="btn btn-outline" id="btn-request-info" style="width:100%">Request Info</button>
+        </div>
+        <div class="contact-card glass emergency-card">
+          <h4>Emergency Dispatch</h4>
+          <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:1rem;">Active disaster zone system deployment.</p>
+          <button class="btn btn-primary" id="btn-sos-connect" style="background:var(--emergency); box-shadow:var(--glow-emergency); width:100%">SOS Connect</button>
+        </div>
+      </div>
+      
+      <div class="map-embed glass">
+        <!-- Generic map embed placeholder -->
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3168.63929062107!2d-122.08624618469247!3d37.42199987982517!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x808fba02425dad8f%3A0x6c296c66619367e0!2sGoogleplex!5e0!3m2!1sen!2sus!4v1628103309117!5m2!1sen!2sus" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT POPUPS -->
+  <div id="popup-request-info" class="contact-popup-overlay" role="dialog" aria-modal="true" aria-labelledby="popup-request-title">
+    <div class="contact-popup glass">
+      <div class="contact-popup-icon">✉️</div>
+      <h3 id="popup-request-title">Thank You for Contacting Us!</h3>
+      <p>We've received your request and our team will get back to you as soon as possible.</p>
+      <button class="btn btn-outline popup-close-btn" data-target="popup-request-info">Close</button>
+    </div>
+  </div>
+
+  <div id="popup-sos" class="contact-popup-overlay sos-popup-overlay" role="dialog" aria-modal="true" aria-labelledby="popup-sos-title">
+    <div class="contact-popup glass sos-popup">
+      <div class="contact-popup-icon sos-pulse">🚨</div>
+      <h3 id="popup-sos-title">Emergency Helpers Dispatched!</h3>
+      <p>Help is on the way. Emergency responders have been alerted and are coming to you soon. Stay calm and stay safe.</p>
+      <div class="sos-status-bar"><span class="sos-status-dot"></span> Live dispatch active</div>
+      <button class="btn btn-primary popup-close-btn" style="background:var(--emergency); box-shadow:var(--glow-emergency);" data-target="popup-sos">Acknowledged</button>
+    </div>
+  </div>
+
+  <!-- 13. FOOTER -->
+  <footer>
+    <div class="footer-content hidden-scroll">
+      <div class="footer-logo">
+        <h2>INNOVATION HUB</h2>
+        <p style="color:var(--text-secondary); font-size:0.9rem; max-width:300px;">Technology That Never Sleeps, So You Can. Creating smarter solutions for a safer tomorrow through AI and IoT.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#solutions">Solutions</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#technology">Technology</a></li>
+          <li><a href="#map-section">Live Map</a></li>
+          <li><a href="#feedback">Feedback</a></li>
+          <li><a href="#">Documentation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 Innovation Hub. All Rights Reserved. Designed for a Sustainable Future.
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP BUTTON -->
+  <button id="back-to-top">↑</button>
+
+  <!-- CHATBOT -->
+  <button id="chatbot-btn">💬</button>
+  <div id="chat-window">
+    <div class="chat-header">
+      <h4>InnoBot 🤖</h4>
+      <div class="chat-actions">
+        <button id="min-chat">−</button>
+        <button id="close-chat">×</button>
+      </div>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="msg msg-bot">Hello! I'm InnoBot. How can I help you learn about the Innovation Hub today?</div>
+      <div class="quick-replies"></div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="chat-input-field" placeholder="Ask a question...">
+      <button id="send-chat">➤</button>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+  <div id="solution-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close">×</button>
+      <div class="modal-header">
+        <div class="modal-icon"></div>
+        <h2 class="modal-title"></h2>
+      </div>
+      <div class="modal-body modal-body-content">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TECH DETAIL MODAL -->
+  <div id="tech-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" id="tech-modal-close">×</button>
+      <div class="modal-header">
+        <div class="modal-icon" id="tech-modal-icon"></div>
+        <h2 class="modal-title" id="tech-modal-title"></h2>
+      </div>
+      <div class="modal-body" id="tech-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="lightbox" class="modal-overlay">
+    <div class="lightbox-content">
+      <button class="lightbox-close">×</button>
+      <div id="lb-icon" class="lightbox-icon"></div>
+      <h2 id="lb-title" class="lightbox-title"></h2>
+      <p id="lb-desc" class="lightbox-desc"></p>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast">Thank you for your feedback!</div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

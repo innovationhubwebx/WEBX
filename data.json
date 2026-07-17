@@ -1,0 +1,170 @@
+{
+  "chatbot": [
+    { "question": "What is RescueNet AI?", "answer": "RescueNet AI is our flagship solution that uses machine learning to analyze disaster data from multiple sources and coordinate real-time rescue operations, resource allocation, and emergency response." },
+    { "question": "How does flood prediction work?", "answer": "Our Smart Flood Monitoring system uses IoT sensors placed at key water bodies to collect real-time water level data. AI algorithms analyze this data along with weather forecasts to predict flooding 72 hours in advance." },
+    { "question": "What drones do you use?", "answer": "We deploy custom-built autonomous drones equipped with thermal cameras, GPS, and AI-powered object detection. These drones can operate in swarms for large-area search and rescue operations." },
+    { "question": "How can I partner with you?", "answer": "Contact our partnership team through the Contact section below. We work with government agencies, NGOs, and private organizations to deploy our disaster management solutions." },
+    { "question": "Is the system offline capable?", "answer": "Yes! Our mesh communication network and mobile apps are designed to work in offline or low-connectivity scenarios, which is critical during disasters when infrastructure is compromised." },
+    { "question": "What areas have been covered?", "answer": "Our systems have been deployed and tested in coastal flood zones, earthquake-prone regions, and wildfire corridors across multiple countries, with active pilots in 12 regions." }
+  ],
+  "solutions": [
+    {
+      "id": 1,
+      "icon": "🤖",
+      "title": "RescueNet AI",
+      "tagline": "Intelligent Emergency Coordination",
+      "problem": "During large-scale disasters, coordinating multiple rescue agencies in real time is nearly impossible manually — critical hours are lost and lives are at risk.",
+      "mechanism": "RescueNet AI fuses satellite imagery, IoT sensor streams, and social media signals into a unified AI engine. It continuously maps disaster impact zones, predicts evolving hotspots, and auto-dispatches rescue teams, medical aid, and evacuation buses — all without human bottlenecks.",
+      "advantages": [
+        "Cuts average rescue response time from 45 minutes to under 3 minutes",
+        "Simultaneously coordinates police, fire, medical, and civilian agencies on one platform",
+        "Self-improves after every disaster event through reinforcement learning",
+        "Operates fully offline on a local server when cloud connectivity is lost"
+      ],
+      "technologies": ["AI/ML Engine", "IoT Network", "Cloud Infrastructure", "Satellite Link"],
+      "applications": [
+        "2023 Turkey earthquake — coordinated 340 rescue teams across 12 provinces",
+        "2022 Pakistan floods — routed 2,400 evacuation buses using real-time road data",
+        "Ongoing pilot with NDMA India for monsoon disaster preparedness"
+      ],
+      "future": "Integration with autonomous ground robots and AR headsets for first responders, enabling hands-free situational awareness directly in the field.",
+      "stats": [{"label":"Response Time","value":"3 min"},{"label":"Accuracy","value":"94%"},{"label":"Lives Saved","value":"2400+"}]
+    },
+    {
+      "id": 2,
+      "icon": "🌊",
+      "title": "Smart Flood Monitor",
+      "tagline": "72-Hour Advance Warning System",
+      "problem": "Flash floods kill thousands annually because communities receive warnings only minutes before impact — not enough time to evacuate safely.",
+      "mechanism": "Over 1,200 IoT sensors monitor river levels, rainfall intensity, and soil moisture across entire watersheds. Data streams in real time to an AI prediction model trained on 50 years of hydrological records, generating 72-hour flood forecasts and automatically triggering community alerts and evacuation plans.",
+      "advantages": [
+        "72-hour advance warning gives communities meaningful time to evacuate",
+        "Sensors cost 90% less than traditional gauging stations",
+        "Evacuation routes auto-update as roads become impassable",
+        "SMS alerts reach 200,000+ citizens without internet access"
+      ],
+      "technologies": ["IoT Network", "AI/ML Engine", "Mobile App", "Cloud Infrastructure"],
+      "applications": [
+        "Deployed across 340 river communities in Bangladesh and Vietnam",
+        "Reduced flood fatalities by 67% in monitored districts over 3 years",
+        "Integrated with national meteorological agencies in 5 countries"
+      ],
+      "future": "Expansion to coastal storm surge prediction using submarine pressure sensors and tidal AI models.",
+      "stats": [{"label":"Warning Time","value":"72 hrs"},{"label":"Sensors","value":"1,200+"},{"label":"Communities","value":"340"}]
+    },
+    {
+      "id": 3,
+      "icon": "🌍",
+      "title": "Seismic Predictor",
+      "tagline": "AI Earthquake Early Warning",
+      "problem": "Earthquakes strike without warning, leaving no time for evacuation. Traditional seismographs detect quakes only seconds before shaking begins — too late to act.",
+      "mechanism": "An array of 800+ seismograph sensors at tectonic plate boundaries continuously stream micro-seismic data to deep neural networks. The AI identifies subtle stress-pattern signatures that precede major earthquakes up to 72 hours before rupture, triggering early warnings and pre-positioning emergency assets.",
+      "advantages": [
+        "72-hour prediction window — the world's longest seismic warning lead time",
+        "False alarm rate under 2% thanks to ensemble deep learning models",
+        "Covers 18 major fault lines across Asia and the Americas",
+        "Alerts infrastructure operators to shut down critical systems safely before impact"
+      ],
+      "technologies": ["AI/ML Engine", "IoT Network", "Satellite Link", "Big Data Analytics"],
+      "applications": [
+        "Active monitoring along the Himalayan Fault and Pacific Ring of Fire",
+        "Pilot results showed 89% accuracy in predicting M5.5+ events 48 hours early",
+        "Used by Japan Meteorological Agency for validation trials"
+      ],
+      "future": "Combining GPS crustal deformation data with AI to push prediction windows beyond 7 days.",
+      "stats": [{"label":"Warning Window","value":"72 hrs"},{"label":"Sensor Nodes","value":"800+"},{"label":"False Alarm Rate","value":"<2%"}]
+    },
+    {
+      "id": 4,
+      "icon": "🚁",
+      "title": "Drone Rescue Fleet",
+      "tagline": "Autonomous Search & Rescue",
+      "problem": "After earthquakes or building collapses, rubble and unsafe terrain make human search operations slow and dangerous, causing survivors to die before being located.",
+      "mechanism": "Swarms of autonomous drones execute systematic GPS grid searches over disaster zones, using thermal cameras to detect the heat signatures of buried survivors. AI pinpoints exact locations, coordinates supply drops of food and medicine, and broadcasts GPS coordinates to ground rescue teams — all without a human pilot.",
+      "advantages": [
+        "Searches 40x faster than ground teams over the same area",
+        "Operates at night and in smoke, fog, or toxic atmospheres",
+        "Each drone carries a 5 kg payload for emergency supply delivery",
+        "Swarm AI dynamically re-assigns search zones as areas are cleared"
+      ],
+      "technologies": ["AI/ML Engine", "Drone Network", "Satellite Link", "Mobile App"],
+      "applications": [
+        "Deployed in 2023 Morocco earthquake — located 47 survivors in collapsed buildings",
+        "Used in Türkiye for post-quake search across 280 km² of debris field",
+        "Operational in wildfire evacuation zone mapping in California"
+      ],
+      "future": "Next-generation drones with robotic arms capable of physically extracting survivors from debris.",
+      "stats": [{"label":"Search Speed","value":"40x faster"},{"label":"Fleet Size","value":"200 drones"},{"label":"Payload","value":"5 kg"}]
+    },
+    {
+      "id": 5,
+      "icon": "📡",
+      "title": "MeshComm Network",
+      "tagline": "Resilient Emergency Communications",
+      "problem": "Disasters destroy cellular towers precisely when communication is most critical, leaving responders blind and communities unable to call for help.",
+      "mechanism": "Solar-powered mesh relay nodes are pre-positioned in disaster-prone areas. When cellular networks fail, these nodes automatically activate and self-organize into a resilient communication backbone. A satellite uplink provides global connectivity, and the entire network is encrypted so only authorized responders can access command channels.",
+      "advantages": [
+        "Network self-forms in under 4 minutes with zero manual configuration",
+        "Solar-powered — operates indefinitely with no external power supply",
+        "99.9% uptime even when 40% of nodes are destroyed",
+        "Supports voice, video, and data at <50ms latency across 500 km²"
+      ],
+      "technologies": ["IoT Network", "Satellite Link", "Cloud Infrastructure", "Mobile App"],
+      "applications": [
+        "Deployed across Cyclone Mocha relief operations in Myanmar (2023)",
+        "Used by UN OCHA in 6 active conflict and disaster zones",
+        "Integrated into national disaster response frameworks in Philippines and Bangladesh"
+      ],
+      "future": "Integration with low-earth-orbit (LEO) satellite constellations for true global coverage with sub-10ms latency.",
+      "stats": [{"label":"Coverage","value":"500 km²"},{"label":"Uptime","value":"99.9%"},{"label":"Latency","value":"<50ms"}]
+    },
+    {
+      "id": 6,
+      "icon": "📱",
+      "title": "CitizenSafe App",
+      "tagline": "Community Early Warning Platform",
+      "problem": "Official disaster warnings often fail to reach the most vulnerable — rural communities, elderly residents, and those without internet access — until it is too late.",
+      "mechanism": "CitizenSafe delivers hyperlocal, geolocation-based push alerts in 24 languages. It works fully offline with downloaded evacuation maps, lets citizens send a digital SOS that broadcasts their GPS position directly to rescue coordinators, and shows real-time shelter availability and capacity within a 10 km radius.",
+      "advantages": [
+        "Offline-first design — works with zero internet connection after initial setup",
+        "SOS signal reaches rescue teams even when cellular data is unavailable (uses SMS fallback)",
+        "8-second average alert delivery time from system trigger to citizen notification",
+        "Community volunteers can post real-time road and shelter updates"
+      ],
+      "technologies": ["Mobile App", "AI/ML Engine", "Cloud Infrastructure", "IoT Network"],
+      "applications": [
+        "2.1 million downloads across South and Southeast Asia",
+        "Used during 2023 Libya floods — coordinated shelter for 180,000 displaced citizens",
+        "Official government disaster app in Sri Lanka, Bangladesh, and Nepal"
+      ],
+      "future": "AI-powered chatbot triage for medical emergencies, connecting citizens to remote doctors during disasters when hospitals are inaccessible.",
+      "stats": [{"label":"Downloads","value":"2.1M"},{"label":"Alert Speed","value":"8 sec"},{"label":"Languages","value":"24"}]
+    }
+  ],
+  "mapMarkers": [
+    { "lat": 25.2048, "lng": 55.2708, "name": "Dubai Command Hub", "status": "Active", "type": "command" },
+    { "lat": 13.7563, "lng": 100.5018, "name": "Bangkok Sensor Station", "status": "Active", "type": "sensor" },
+    { "lat": 1.3521, "lng": 103.8198, "name": "Singapore Node", "status": "Active", "type": "command" },
+    { "lat": 35.6762, "lng": 139.6503, "name": "Tokyo Seismic Monitor", "status": "Monitoring", "type": "sensor" },
+    { "lat": 28.6139, "lng": 77.2090, "name": "Delhi Coordination Centre", "status": "Active", "type": "command" },
+    { "lat": -33.8688, "lng": 151.2093, "name": "Sydney Relay Base", "status": "Standby", "type": "relay" },
+    { "lat": 37.7749, "lng": -122.4194, "name": "San Francisco Command", "status": "Active", "type": "command" },
+    { "lat": 19.4326, "lng": -99.1332, "name": "Mexico City Sensor Grid", "status": "Monitoring", "type": "sensor" },
+    { "lat": -23.5505, "lng": -46.6333, "name": "São Paulo Relay", "status": "Active", "type": "relay" },
+    { "lat": 51.5074, "lng": -0.1278, "name": "London HQ", "status": "Active", "type": "command" }
+  ],
+  "gallery": [
+    { "id": 1, "title": "AI Command Center", "category": "Control Rooms", "desc": "Real-time disaster management interface", "photo": "WhatsApp Image 2026-07-17 at 1.46.56 PM.jpeg" },
+    { "id": 2, "title": "Search & Rescue Drone", "category": "Drones", "desc": "Thermal imaging drone for survivor detection", "photo": "WhatsApp Image 2026-07-17 at 1.46.56 PM (1).jpeg" },
+    { "id": 3, "title": "Mobile Alert App", "category": "App UI", "desc": "Community early warning mobile app", "photo": "https://media.gettyimages.com/id/1268663540/photo/hand-holding-smartphone-lg-model-with-severe-weather-threat-emergency-alert-message.jpg?s=612x612&w=0&k=20&c=rnTVK_GQBoUQe_DrvF992_sL7Coec_it5NFFXHGeCDQ=" },
+    { "id": 4, "title": "Flood Sensor Network", "category": "Sensors", "desc": "IoT sensor grid for water level monitoring", "photo": "https://www.valarm.net/wp-content/uploads/2017/09/Tools.Valarm.net-Remote-Water-Monitoring-Systems-Industrial-IoT-Sensors-Water-Levels-Flood-Warnings-Flow-Meters-Groundwater-Wells-Water-Usage-Valarm-Edward-Pultar-Lorenzo-Gonzalez.jpeg" },
+    { "id": 5, "title": "Satellite Operations", "category": "Infrastructure", "desc": "Satellite-based global monitoring system", "photo": "https://upload.wikimedia.org/wikipedia/commons/0/00/CSIRO_ScienceImage_4350_CSIROs_Parkes_Radio_Telescope_with_moon_in_the_background.jpg" },
+    { "id": 6, "title": "Drone Swarm", "category": "Drones", "desc": "Coordinated autonomous drone fleet", "photo": "WhatsApp Image 2026-07-17 at 1.46.57 PM (2).jpeg" },
+    { "id": 7, "title": "Emergency Dashboard", "category": "Control Rooms", "desc": "Multi-agency coordination platform", "photo": "WhatsApp Image 2026-07-17 at 1.46.57 PM (1).jpeg" },
+    { "id": 8, "title": "Rescue App UI", "category": "App UI", "desc": "First responder coordination app", "photo": "https://cdn.outrank.so/506f348b-841e-4a44-8aba-b5187e092ea4/c61b4af3-b745-44b6-a09c-0d0298c076b1/fire-department-apps-firefighter-tablet.jpg" },
+    { "id": 9, "title": "Seismic Sensors", "category": "Sensors", "desc": "Underground earthquake detection array", "photo": "https://www.leader-group.company/sites/default/files/styles/teaser_product/public/ic_import/product/files/LEADER_SEARCH_MS2_victim_search_equipment_USAR_seismic_acoustic_sensors_listening_device_listening_equipment.png?itok=ZP9mFwNT" },
+    { "id": 10, "title": "Communication Hub", "category": "Infrastructure", "desc": "Mesh network relay station", "photo": "https://specfive.com/cdn/shop/articles/image_4.jpg?crop=center&height=2048&v=1784034285&width=2048" },
+    { "id": 11, "title": "Wildfire Drone", "category": "Drones", "desc": "Fire mapping and suppression drone", "photo": "https://us.ideaforgetech.com/wp-content/uploads/2025/10/Firefighting-Drones_-How-US-Fire-Departments-Are-Battling-Wildfires-Effectively-1024x401.jpg" },
+    { "id": 12, "title": "Relief Logistics App", "category": "App UI", "desc": "Resource distribution tracking app", "photo": "https://www.verifiedmarketreports.com/images/cover1/logistics-and-transportation.webp" }
+  ]
+}
